@@ -71,7 +71,7 @@ public class CopycatWheelMountBlock extends WheelMountBlock implements IWrenchab
         return super.getLightEmission(state, level, pos);
     }
 
-    // ★ 唯一需要覆写的掉落入口：挖掘和扳手拆除都会走这里
+
     @Override
     public List<ItemStack> getDrops(final BlockState state, final LootParams.Builder params) {
         return List.of(new ItemStack(state.getBlock()));
@@ -84,7 +84,7 @@ public class CopycatWheelMountBlock extends WheelMountBlock implements IWrenchab
         final BlockPos pos = context.getClickedPos();
         if (level.isClientSide) return InteractionResult.SUCCESS;
 
-        // 1. 先尝试父类隐藏交互（正面/顶面切换隐藏，成功则消费事件）
+
         final BlockHitResult hit = new BlockHitResult(
                 context.getClickLocation(), context.getClickedFace(), pos, false);
         final ItemInteractionResult crouch = super.useItemOn(
@@ -93,7 +93,6 @@ public class CopycatWheelMountBlock extends WheelMountBlock implements IWrenchab
             return InteractionResult.SUCCESS;
         }
 
-        // 2. 该面无隐藏交互 → 拆除方块（手动给轮架物品 + onRemove 处理内容物）
         if (!player.isCreative()) {
             final ItemStack drop = new ItemStack(state.getBlock());
             if (!player.getInventory().add(drop)) player.drop(drop, false);

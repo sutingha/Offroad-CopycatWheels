@@ -131,7 +131,7 @@ public class CopycatWheelMountIIRenderer extends KineticBlockEntityRenderer<Copy
             float oy = be.copycatWheels$getOffsetY();
             float oz = be.copycatWheels$getOffsetZ();
 
-            //镜像（右轮
+
             if (!leftWheel) {
                 float nx = wheelDirection.getStepX();
                 float nz = wheelDirection.getStepZ();

@@ -16,6 +16,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -104,10 +105,58 @@ public class CopycatWheelMountIIBlock extends HorizontalKineticBlock implements 
         return super.getLightEmission(state, level, pos);
     }
 
-    // ★ 唯一需要覆写的掉落入口
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         return List.of(new ItemStack(state.getBlock()));
+    }
+
+    /**
+     * ★ 蹲下 + 扳手右键：先处理隐藏，失败才拆除。
+     *
+     * 为什么不能调 useItemOn：
+     *   II 号 useItemOn 在蹲下点侧面会走 installOrRemoveWheel（装/卸轮胎），
+     *   蹲下点背面会走 handleCopycatLogic（设材质）——这些不是蹲下扳手该做的事。
+     *   所以在 onSneakWrenched 里按面明确分派：
+     *     - 顶面 → 切换 TRACKS_HIDDEN（轮架隐藏）
+     *     - 正面 → 切换 visualSuspensionHidden（构件隐藏）
+     *     - 其他面 → 拆除
+     *
+     * 重复点击已隐藏部件的面：toggle 回来，依然消费事件，不拆除。
+     */
+    @Override
+    public InteractionResult onSneakWrenched(final BlockState state, final UseOnContext context) {
+        final Player player = context.getPlayer();
+        final Level level = context.getLevel();
+        final BlockPos pos = context.getClickedPos();
+        final Direction hitFace = context.getClickedFace();
+        final Direction facing = state.getValue(HORIZONTAL_FACING);
+
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+
+        if (hitFace == Direction.UP) {
+            level.setBlock(pos, state.cycle(TRACKS_HIDDEN), 2);
+            level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS,
+                    0.5F, state.getValue(TRACKS_HIDDEN) ? 0.8F : 1.2F);
+            return InteractionResult.SUCCESS;
+        }
+
+        if (hitFace == facing) {
+            if (level.getBlockEntity(pos) instanceof final CopycatWheelMountIIBlockEntity be) {
+                be.copycatWheels$toggleVisualSuspensionHidden();
+                level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.5F, 1.1F);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        if (!player.isCreative()) {
+            final ItemStack drop = new ItemStack(state.getBlock());
+            if (!player.getInventory().add(drop)) player.drop(drop, false);
+        }
+        final ServerLevel serverLevel = (ServerLevel) level;
+        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+        level.destroyBlock(pos, false);
+        IWrenchable.playRemoveSound(level, pos);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
