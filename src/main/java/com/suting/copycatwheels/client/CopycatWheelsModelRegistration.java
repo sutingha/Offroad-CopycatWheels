@@ -1,6 +1,5 @@
 package com.suting.copycatwheels.client;
 
-import com.suting.copycatwheels.CopycatWheelsMod;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +31,6 @@ public final class CopycatWheelsModelRegistration {
         event.register(ModelResourceLocation.standalone(SKELETON_MODEL_II));
         event.register(ModelResourceLocation.standalone(SKIN_MODEL_II));
 
-        CopycatWheelsMod.LOGGER.info("[CW-REG] registered skeleton/skin models (I & II)");
+        // CopycatWheelsMod.LOGGER.info("[CW-REG] registered skeleton/skin models (I & II)");
     }
 }

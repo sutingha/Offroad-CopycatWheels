@@ -31,7 +31,7 @@ public class CopycatWheelsClientRendererRegistration {
     private static BlockEntityRendererProvider<WheelMountBlockEntity> copycatWheels$createProvider() {
         try {
             final Class<?> cls = Class.forName("dev.qwxon.tracks.content.blocks.wheel_mount.AdjustableWheelMountRenderer");
-            CopycatWheelsMod.LOGGER.info("[CW-RENDER] Create: Tracks detected, using AdjustableWheelMountRenderer for copycat mount");
+            // CopycatWheelsMod.LOGGER.info("[CW-RENDER] Create: Tracks detected, using AdjustableWheelMountRenderer for copycat mount");
             return ctx -> {
                 try {
                     return (BlockEntityRenderer<WheelMountBlockEntity>) cls
@@ -43,7 +43,7 @@ public class CopycatWheelsClientRendererRegistration {
                 }
             };
         } catch (final ClassNotFoundException e) {
-            CopycatWheelsMod.LOGGER.info("[CW-RENDER] Create: Tracks not present, using WheelMountRenderer for copycat mount");
+            // CopycatWheelsMod.LOGGER.info("[CW-RENDER] Create: Tracks not present, using WheelMountRenderer for copycat mount");
             return WheelMountRenderer::new;
         }
     }

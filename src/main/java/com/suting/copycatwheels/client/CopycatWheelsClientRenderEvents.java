@@ -44,15 +44,9 @@ import org.joml.Quaternionf;
 
 import java.lang.reflect.Method;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @EventBusSubscriber(modid = CopycatWheelsMod.MODID, value = Dist.CLIENT)
 public class CopycatWheelsClientRenderEvents {
-
-    private static final AtomicInteger copycatWheels$frameCounter = new AtomicInteger(0);
-    private static final Set<BlockPos> copycatWheels$loggedPositions = ConcurrentHashMap.newKeySet();
 
     private static Method copycatWheels$lerpedYawMethod = null;
     private static boolean copycatWheels$lerpedYawFailed = false;
@@ -89,7 +83,6 @@ public class CopycatWheelsClientRenderEvents {
         int cx = ((int) camPos.x) >> 4;
         int cz = ((int) camPos.z) >> 4;
         int radius = 8;
-        int found = 0;
 
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
@@ -98,7 +91,7 @@ public class CopycatWheelsClientRenderEvents {
                 catch (Exception e) { continue; }
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     if (be instanceof WheelMountBlockEntity mount) {
-                        if (copycatWheels$renderOne(mount, null, ms, buffer, dispatcher, level, camPos, partialTick)) found++;
+                        copycatWheels$renderOne(mount, null, ms, buffer, dispatcher, level, camPos, partialTick);
                     }
                 }
             }
@@ -116,25 +109,16 @@ public class CopycatWheelsClientRenderEvents {
 
                 for (BlockEntitySubLevelActor actor : plot.getBlockEntityActors()) {
                     if (actor instanceof WheelMountBlockEntity mount) {
-                        if (copycatWheels$renderOne(mount, pose, ms, buffer, dispatcher, level, camPos, partialTick)) found++;
+                        copycatWheels$renderOne(mount, pose, ms, buffer, dispatcher, level, camPos, partialTick);
                     }
                 }
             }
         }
 
         buffer.endBatch();
-
-        if (found > 0) {
-            int n = copycatWheels$frameCounter.incrementAndGet();
-            if (n <= 3 || n % 300 == 0) {
-                CopycatWheelsMod.LOGGER.info(
-                        "[CopycatWheels] ClientRenderEvents: rendered {} copycat blocks (frame #{})",
-                        found, n);
-            }
-        }
     }
 
-    private static boolean copycatWheels$renderOne(
+    private static void copycatWheels$renderOne(
             WheelMountBlockEntity mount,
             Pose3dc subLevelPose,
             PoseStack ms,
@@ -144,19 +128,19 @@ public class CopycatWheelsClientRenderEvents {
             Vec3 camPos,
             float partialTick
     ) {
-        if (!(mount instanceof CopycatWheelAccess access)) return false;
+        if (!(mount instanceof CopycatWheelAccess access)) return;
 
         ItemStack held = mount.getHeldItem();
-        if (held.isEmpty()) return false;
+        if (held.isEmpty()) return;
 
         ResourceLocation blockId = access.copycatWheels$getCopycatBlock();
-        if (blockId == null) return false;
+        if (blockId == null) return;
 
         Block block = BuiltInRegistries.BLOCK.get(blockId);
         BlockState blockState = block.defaultBlockState();
-        if (blockState.isAir()) return false;
+        if (blockState.isAir()) return;
 
-        if (CopycatRenderState.gunmuMode && blockState.is(BlockTags.LOGS)) return true;
+        if (CopycatRenderState.gunmuMode && blockState.is(BlockTags.LOGS)) return;
 
         BlockPos pos = mount.getBlockPos();
         int light = LightTexture.pack(
@@ -192,8 +176,6 @@ public class CopycatWheelsClientRenderEvents {
                 0
         );
         ms.popPose();
-
-        return true;
     }
 
     private static void copycatWheels$applyOffset(final PoseStack ms, final CopycatWheelAccess access) {

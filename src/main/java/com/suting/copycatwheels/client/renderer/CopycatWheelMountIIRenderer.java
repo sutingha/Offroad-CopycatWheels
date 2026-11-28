@@ -130,8 +130,6 @@ public class CopycatWheelMountIIRenderer extends KineticBlockEntityRenderer<Copy
             float ox = be.copycatWheels$getOffsetX();
             float oy = be.copycatWheels$getOffsetY();
             float oz = be.copycatWheels$getOffsetZ();
-
-
             if (!leftWheel) {
                 float nx = wheelDirection.getStepX();
                 float nz = wheelDirection.getStepZ();
@@ -139,7 +137,6 @@ public class CopycatWheelMountIIRenderer extends KineticBlockEntityRenderer<Copy
                 ox -= 2 * dot * nx;
                 oz -= 2 * dot * nz;
             }
-
             if (ox != 0f || oy != 0f || oz != 0f) {
                 float totalAngle = (float) Math.toRadians(AngleHelper.horizontalAngle(wheelDirection)) + (float) steeringYaw;
                 float cosT = (float) Math.cos(totalAngle);
@@ -149,10 +146,12 @@ public class CopycatWheelMountIIRenderer extends KineticBlockEntityRenderer<Copy
                 ms.translate(localOx, oy, localOz);
             }
 
+            // ★ 修复：滚动先（固定轴，与普通轮胎分支一致），用户旋转后（外层，与 I 号一致）
+            ms.mulPose(Axis.ZP.rotation((float)(-wheelAngle * spinSign)));
+
             if (sideRotation != null) {
                 ms.mulPose(new Quaternionf(sideRotation[0], sideRotation[1], sideRotation[2], sideRotation[3]));
             }
-            ms.mulPose(Axis.ZP.rotation((float)(-wheelAngle * spinSign)));
 
             float s = be.getCopycatScale();
             if (s != 1.0f) ms.scale(s, s, s);

@@ -40,7 +40,7 @@ public class CopycatWheelsMod {
         CopycatWheelsBlockEntityTypes.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CopycatConfig.SPEC);
-        
+
         SableEventPlatform.INSTANCE.onPhysicsTick((system, timeStep) -> {
             com.suting.copycatwheels.content.block.copycat_wheel_mount_ii.CopycatWheelMountIIBlockEntity.applyAllBatchedForces(system, timeStep);
         });
@@ -53,11 +53,11 @@ public class CopycatWheelsMod {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("Copycat Wheels: common setup");
+        // CopycatWheelsMod.LOGGER.info("Copycat Wheels: common setup");
     }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        LOGGER.info("Copycat Wheels: server starting");
+        // CopycatWheelsMod.LOGGER.info("Copycat Wheels: server starting");
     }
 }

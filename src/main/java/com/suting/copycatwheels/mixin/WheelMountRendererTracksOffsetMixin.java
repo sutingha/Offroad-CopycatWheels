@@ -1,8 +1,5 @@
-//这个mixin是为了兼容Tracks的WheelMountRenderer而写的，
-//强兼性地在渲染时加上Tracks的位置偏移，运用神秘的反射（
 package com.suting.copycatwheels.mixin;
 
-import com.suting.copycatwheels.CopycatWheelsMod;
 import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlockEntity;
 import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -47,10 +44,8 @@ public class WheelMountRendererTracksOffsetMixin {
             copycatwheels$heightMethod = offsetAccess.getMethod(
                     "tracks$getLerpedHeightOffset", float.class);
             copycatwheels$heightMethod.setAccessible(true);
-            CopycatWheelsMod.LOGGER.info("[CW-TRACKS-RENDER] resolved tracks height method");
         } catch (final Throwable t) {
             copycatwheels$heightMethod = null;
-            //CopycatWheelsMod.LOGGER.info("[CW-TRACKS-RENDER] Create: Tracks not present, skip");
         }
     }
 }
