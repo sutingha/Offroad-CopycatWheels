@@ -1,5 +1,5 @@
 {
-  "parent": "simulated:no_pressure",
+  "parent": "copycatwheels:root",
   "criteria": {
     "0": {
       "trigger": "minecraft:impossible"

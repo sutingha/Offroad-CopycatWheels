@@ -6,6 +6,8 @@
   "item.offroad.copycat_tire": "Material Copycat Tire",
   "block.copycatwheels.copycat_wheel_mount_ii": "Copycat Wheel Mount II",
   "item.offroad.copycat_wheel_mount_ii": "Copycat Wheel Mount II",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine": "Copycat Wheel Mount II Engine",
+  "item.offroad.copycat_wheel_mount_ii_engine": "Copycat Wheel Mount II Engine",
 
   "block.copycatwheels.copycat_wheel_mount.tooltip.summary": "Mounts _ Tires_ for ground travel.\nIts appearance can be _disguised_ as any full block.",
   "block.copycatwheels.copycat_wheel_mount.tooltip.condition1": "When R-Clicked with a block on a side face",
@@ -43,6 +45,14 @@
   "block.copycatwheels.copycat_wheel_mount_ii.tooltip.condition5": "When Powered From Left or Right",
   "block.copycatwheels.copycat_wheel_mount_ii.tooltip.behaviour5": "_Steers_ the wheels toward the _side the signal is from_.",
 
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.summary": "Mounts _two_ Tires and contains a _fuel engine_ for propulsion.\nIts appearance can be _disguised_ as any full block.",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.condition1": "When Fuel is pumped from the top",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.behaviour1": "The engine _consumes fuel_ to generate rotation power for the wheels and shafts.",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.condition2": "When Powered from below",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.behaviour2": "_Reduces engine speed_ based on the redstone signal strength (acting as a brake).",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.condition3": "When R-Clicked with a block on the front or back",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.behaviour3": "_Disguises_ the mount as that block.",
+
   "copycatwheels.tooltip.shift_hint": "[Shift] for usage",
   "copycatwheels.tooltip.current_mode": "Current mode: %s",
 
@@ -65,8 +75,12 @@
   "copycatwheels.mode.reset": "§7[§eReset Mode§7]",
   "copycatwheels.mode.inspect": "§7[§dInspect Mode§7]",
 
+  "advancements.copycatwheels.root.title": "Copycat Wheels!",
+  "advancements.copycatwheels.root.description": "The beginning.",
   "advancements.copycatwheels.gunmu.title": "WoodAir!",
   "advancements.copycatwheels.gunmu.description": "AirAirAirAir!",
+  "advancements.copycatwheels.mount_up.title": "Super Upgrade!",
+  "advancements.copycatwheels.mount_up.description": "Upgrade a standard mount with a diesel engine.",
 
   "copycatwheels.mode.scroll_hint": " §8[§7Scroll to switch§8]",
 
@@ -83,5 +97,6 @@
   "copycatwheels.configuration.showCamoHint.tooltip": "Shows the material name when applying a copycat block. Can be toggled with a keybind.",
 
   "copycatwheels.scroll_option.suspension_strength": "Suspension Strength",
-  "copycatwheels.scroll_option.suspension_strength_label": "Strength"
+  "copycatwheels.scroll_option.suspension_strength_label": "Strength",
+  "copycatwheels.goggles.silenced": "Silencer Installed"
 }

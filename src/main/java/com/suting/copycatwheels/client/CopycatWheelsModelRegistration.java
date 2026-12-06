@@ -19,6 +19,12 @@ public final class CopycatWheelsModelRegistration {
     public static final ResourceLocation SKIN_MODEL_II = ResourceLocation.fromNamespaceAndPath(
             "offroad", "block/copycat_wheel_mount_ii/copycat_wheel_mount_ii_skin");
 
+    public static final ResourceLocation SKELETON_MODEL_II_ENGINE = ResourceLocation.fromNamespaceAndPath(
+            "offroad", "block/copycat_wheel_mount_ii_engine/copycat_wheel_mount_ii_engine_skeleton");
+
+    public static final ResourceLocation SKIN_MODEL_II_ENGINE = ResourceLocation.fromNamespaceAndPath(
+            "offroad", "block/copycat_wheel_mount_ii_engine/copycat_wheel_mount_ii_engine_skin");
+
     private CopycatWheelsModelRegistration() {}
 
     public static void register(final IEventBus modEventBus) {
@@ -30,7 +36,10 @@ public final class CopycatWheelsModelRegistration {
         event.register(ModelResourceLocation.standalone(SKIN_MODEL));
         event.register(ModelResourceLocation.standalone(SKELETON_MODEL_II));
         event.register(ModelResourceLocation.standalone(SKIN_MODEL_II));
+        event.register(ModelResourceLocation.standalone(SKELETON_MODEL_II_ENGINE));
+        event.register(ModelResourceLocation.standalone(SKIN_MODEL_II_ENGINE));
 
         // CopycatWheelsMod.LOGGER.info("[CW-REG] registered skeleton/skin models (I & II)");
     }
+    
 }

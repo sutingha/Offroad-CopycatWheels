@@ -4,7 +4,9 @@
   "copycatwheels.simulated_section.copycat_wheels": "伪装轮",
   "block.copycatwheels.copycat_wheel_mount": "伪装车轮悬架",
   "block.copycatwheels.copycat_wheel_mount_ii": "伪装车轮悬架II号",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine": "带引擎的伪装车轮悬架II号",
   "item.offroad.copycat_wheel_mount_ii": "伪装车轮悬架II号",
+  "item.offroad.copycat_wheel_mount_ii_engine": "带引擎的伪装车轮悬架II号",
 
   "block.copycatwheels.copycat_wheel_mount.tooltip.summary": "承载_轮胎_，以在地面上行驶。\n其外观可被伪装成_任意完整方块_。",
   "block.copycatwheels.copycat_wheel_mount.tooltip.condition1": "手持方块右击侧面时",
@@ -42,6 +44,14 @@
   "block.copycatwheels.copycat_wheel_mount_ii.tooltip.condition5": "从左侧或右侧通入红石信号时",
   "block.copycatwheels.copycat_wheel_mount_ii.tooltip.behaviour5": "让车轮_转向信号源侧_。",
 
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.summary": "承载_两个_车轮，内置_柴油引擎_以提供动力。\n其外观可被伪装成_任意完整方块_。",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.condition1": "从上方泵入燃料时",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.behaviour1": "引擎将_消耗燃料_，持续输出旋转力驱动车轮与传动轴。",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.condition2": "从下方通入红石信号时",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.behaviour2": "根据信号强度_限制引擎转速_。",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.condition3": "手持扳手右击正面或背面时",
+  "block.copycatwheels.copycat_wheel_mount_ii_engine.tooltip.behaviour3": "将轮架外观_伪装_为该方块。",
+
   "copycatwheels.tooltip.shift_hint": "[Shift] 查看使用方法",
   "copycatwheels.tooltip.current_mode": "当前模式: %s",
 
@@ -63,8 +73,12 @@
   "copycatwheels.mode.position": "§7[§e位置模式§7]",
   "copycatwheels.mode.reset": "§7[§e重置模式§7]",
 
+  "advancements.copycatwheels.root.title": "伪装轮！",
+  "advancements.copycatwheels.root.description": "一切的开始。",
   "advancements.copycatwheels.gunmu.title": "滚木！",
   "advancements.copycatwheels.gunmu.description": "棍母棍母棍母!",
+  "advancements.copycatwheels.mount_up.title": "超级升级!",
+  "advancements.copycatwheels.mount_up.description": "将普通悬架升级为燃油引擎",
 
   "copycatwheels.mode.scroll_hint": " §8[§7滚轮切换§8]",
 
@@ -81,5 +95,6 @@
   "copycatwheels.configuration.showCamoHint.tooltip": "伪装方块时是否在快捷栏上方显示材质名称（可在按键控制中设置快捷键切换）",
   
   "copycatwheels.scroll_option.suspension_strength": "减震强度",
-  "copycatwheels.scroll_option.suspension_strength_label": "强度"
+  "copycatwheels.scroll_option.suspension_strength_label": "强度",
+  "copycatwheels.goggles.silenced": "已安装消音器"
 }

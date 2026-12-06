@@ -1,0 +1,31 @@
+{
+  "parent": "copycatwheels:root",
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "color": "#DBA213",
+      "translate": "advancements.copycatwheels.mount_up.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "copycatwheels:mount_up_icon"
+    },
+    "title": {
+      "translate": "advancements.copycatwheels.mount_up.title"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "show_toast": true
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

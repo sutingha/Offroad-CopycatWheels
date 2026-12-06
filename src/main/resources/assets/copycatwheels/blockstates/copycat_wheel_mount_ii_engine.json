@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,tracks_hidden=false": { "model": "offroad:block/copycat_wheel_mount_ii_engine/copycat_wheel_mount_ii_engine_skeleton" },
+    "facing=east,tracks_hidden=false": { "model": "offroad:block/copycat_wheel_mount_ii_engine/copycat_wheel_mount_ii_engine_skeleton", "y": 90 },
+    "facing=south,tracks_hidden=false": { "model": "offroad:block/copycat_wheel_mount_ii_engine/copycat_wheel_mount_ii_engine_skeleton", "y": 180 },
+    "facing=west,tracks_hidden=false": { "model": "offroad:block/copycat_wheel_mount_ii_engine/copycat_wheel_mount_ii_engine_skeleton", "y": 270 },
+    "facing=north,tracks_hidden=true": { "model": "minecraft:block/air" },
+    "facing=east,tracks_hidden=true": { "model": "minecraft:block/air" },
+    "facing=south,tracks_hidden=true": { "model": "minecraft:block/air" },
+    "facing=west,tracks_hidden=true": { "model": "minecraft:block/air" }
+  }
+}

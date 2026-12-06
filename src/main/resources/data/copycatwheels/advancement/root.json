@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/stone.png",
+    "description": {
+      "color": "#DBA213",
+      "translate": "advancements.copycatwheels.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "offroad:copycat_wheel_mount_ii"
+    },
+    "title": {
+      "translate": "advancements.copycatwheels.root.title"
+    },
+    "hidden": false,
+    "show_toast": true
+  },
+  "requirements": [
+    [
+      "0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

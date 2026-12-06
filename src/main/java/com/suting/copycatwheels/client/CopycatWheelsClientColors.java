@@ -1,6 +1,5 @@
 package com.suting.copycatwheels.client;
 
-import com.suting.copycatwheels.CopycatWheelsMod;
 import com.suting.copycatwheels.core.CopycatWheelAccess;
 import com.suting.copycatwheels.registry.CopycatWheelsBlocks;
 import net.minecraft.client.Minecraft;
@@ -19,9 +18,9 @@ public final class CopycatWheelsClientColors {
         Minecraft.getInstance().getBlockColors().register(
                 color,
                 CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT.get(),
-                CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II.get() 
+                CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II.get(),
+                CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II_ENGINE.get() 
         );
-        CopycatWheelsMod.LOGGER.info("[CW-COLOR] registered wrapped block color for I & II");
     }
 
     private static class WrappedBlockColor implements BlockColor {
@@ -33,6 +32,7 @@ public final class CopycatWheelsClientColors {
                 if (be instanceof CopycatWheelAccess access) {
                     BlockState material = access.copycatWheels$getMaterial();
                     if (material != null && !material.isAir()) {
+
                         return Minecraft.getInstance().getBlockColors().getColor(material, level, pos, tintIndex);
                     }
                 }

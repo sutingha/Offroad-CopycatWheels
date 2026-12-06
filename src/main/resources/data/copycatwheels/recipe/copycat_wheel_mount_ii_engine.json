@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "copycats:copycat_block"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "item": "simulated:spring"
+    },
+    "D": {
+        "item":"createdieselgenerators:diesel_engine"
+    }
+  },
+  "pattern": [
+    "   ",
+    "SCS",
+    "PDP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "offroad:copycat_wheel_mount_ii_engine"
+  }
+}

@@ -47,7 +47,13 @@ public class OffroadItemsMixin {
                              ctx.getName(),
                              ResourceLocation.fromNamespaceAndPath("copycatwheels", "block/copycat_wheel_mount_ii_empty")))
                     .register();
-
+            CopycatItems.COPYCAT_WHEEL_MOUNT_II_ENGINE = REGISTRATE
+                    .item("copycat_wheel_mount_ii_engine",
+                             (props) -> new BlockItem(CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II_ENGINE.get(), props))
+                    .model((ctx, prov) -> prov.withExistingParent(
+                             ctx.getName(),
+                             ResourceLocation.fromNamespaceAndPath("copycatwheels", "block/copycat_wheel_mount_ii_engine_empty")))
+                    .register();
             CopycatItems.COPYCAT_WHEEL =
                     REGISTRATE.item("copycat_wheel", TireItem::new)
                             .properties((x) -> x.component(OffroadDataComponents.TIRE, TireLike.TIRE))

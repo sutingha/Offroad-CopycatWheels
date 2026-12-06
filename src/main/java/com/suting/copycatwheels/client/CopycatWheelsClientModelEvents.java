@@ -26,6 +26,8 @@ public class CopycatWheelsClientModelEvents {
         final ModelResourceLocation skinKeyII = ModelResourceLocation.standalone(CopycatWheelsModelRegistration.SKIN_MODEL_II);
         final BakedModel skinModelII = models.get(skinKeyII);
         // if (skinModelII == null) CopycatWheelsMod.LOGGER.warn("[CW-MODEL] skin model II not found: {}", skinKeyII);
+        final ModelResourceLocation skinKeyIIEngine = ModelResourceLocation.standalone(CopycatWheelsModelRegistration.SKIN_MODEL_II_ENGINE);
+        final BakedModel skinModelIIEngine = models.get(skinKeyIIEngine);
 
         for (final ModelResourceLocation key : List.copyOf(models.keySet())) {
             if (!key.id().getNamespace().equals(CopycatWheelsMod.MODID)) continue;
@@ -39,7 +41,10 @@ public class CopycatWheelsClientModelEvents {
             } else if (path.equals("copycat_wheel_mount_ii")) {
                 models.put(key, new CopycatWheelMountModel(original, skinModelII));
                 // CopycatWheelsMod.LOGGER.info("[CW-MODEL] wrapped II {} (skin={})", key, skinModelII != null);
+            } else if (path.equals("copycat_wheel_mount_ii_engine")) {
+                models.put(key, new CopycatWheelMountModel(original, skinModelIIEngine));
             }
+            
         }
     }
 }

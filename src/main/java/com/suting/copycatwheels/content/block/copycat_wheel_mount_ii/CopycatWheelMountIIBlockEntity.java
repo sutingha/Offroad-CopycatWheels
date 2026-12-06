@@ -1,7 +1,7 @@
 package com.suting.copycatwheels.content.block.copycat_wheel_mount_ii;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
@@ -48,6 +48,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -64,7 +65,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
-public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implements BlockEntitySubLevelActor, Clearable, CopycatWheelAccess {
+public class CopycatWheelMountIIBlockEntity extends GeneratingKineticBlockEntity implements BlockEntitySubLevelActor, Clearable, CopycatWheelAccess {
     public static final Collection<CopycatWheelMountIIBlockEntity> QUEUED_MOUNTS = new ObjectOpenHashSet<>();
     private final CopycatWheelMountIIInventory inventory;
     private ScrollValueBehaviour strength;
@@ -95,7 +96,11 @@ public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implement
     @Nullable private BlockState copycatWheels$material = null;
 
     public CopycatWheelMountIIBlockEntity(BlockPos pos, BlockState state) {
-        super(CopycatWheelsBlockEntityTypes.COPYCAT_WHEEL_MOUNT_II.get(), pos, state);
+        this(CopycatWheelsBlockEntityTypes.COPYCAT_WHEEL_MOUNT_II.get(), pos, state);
+    }
+
+    public CopycatWheelMountIIBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
         this.inventory = new CopycatWheelMountIIInventory(this);
     }
 
@@ -103,10 +108,6 @@ public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implement
     public void onLoad() {
         super.onLoad();
         copycatWheels$updateAuxLightNow();
-    }
-
-    public void saveToItem(ItemStack stack) {
-        // no-op
     }
 
     public static void applyAllBatchedForces(Object system, double timeStep) {
@@ -166,7 +167,7 @@ public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implement
         }
     }
 
-    private void applyWheelPhysics(ServerSubLevel subLevel, MassData massData, Pose3d pose, Direction facing, ItemStack wheelStack, boolean leftSide, double timeStep) {
+    protected void applyWheelPhysics(ServerSubLevel subLevel, MassData massData, Pose3d pose, Direction facing, ItemStack wheelStack, boolean leftSide, double timeStep) {
         TireLike tire = wheelStack.get(OffroadDataComponents.TIRE);
         if (tire == null) return;
 
@@ -191,7 +192,8 @@ public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implement
         double springStrength = effectiveStrength * normalMassScaling * 40.0;
         double dampingStrength = effectiveStrength * normalMassScaling;
 
-        double steeringYaw = getSteeringYaw(facing);
+        double steeringYaw = chasingYaw;
+        
         Vec3i sideAxis = facing.getCounterClockWise().getNormal();
         Vector3dc sideD = getRotatedWheelAxis(sideAxis, steeringYaw);
         Vec3i rollingAxis = facing.getNormal();
@@ -229,6 +231,7 @@ public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implement
             double surfaceBraking = Math.min(friction, 1.0);
             double brakingFrictionStrength = (0.075 + brakeStrength * 0.3) * surfaceBraking;
             float kineticSpeed = facing.getAxis() == Axis.X ? this.getSpeed() : -this.getSpeed();
+            
             double currentRollingSpeed = localVelocity.dot(normalD);
             double targetRollingSpeed = kineticSpeed * ((Math.PI * 2) * radius / 60.0);
             double driveForce = kineticSpeed * (1.0 - brakeStrength) * surfaceBraking * 1.75 * timeStep;
@@ -236,6 +239,7 @@ public class CopycatWheelMountIIBlockEntity extends KineticBlockEntity implement
 
             force.fma(localVelocity.dot(normalD) * -brakingFrictionStrength * strengthMul * timeStep + driveForce, normalD);
             force.fma(localVelocity.dot(sideD) * -0.6 * friction * strengthMul * timeStep, sideD);
+            
             this.forceTotal.applyImpulseAtPoint(subLevel, forcePos, force);
         }
     }

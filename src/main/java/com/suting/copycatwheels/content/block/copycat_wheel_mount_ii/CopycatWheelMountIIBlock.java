@@ -2,21 +2,23 @@ package com.suting.copycatwheels.content.block.copycat_wheel_mount_ii;
 
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.block.IBE; 
 import com.suting.copycatwheels.content.block.copycat_wheel_mount.CopycatWheelMountBlock;
 import com.suting.copycatwheels.core.CopycatBlockDrops;
 import com.suting.copycatwheels.core.CopycatRenderState;
 import com.suting.copycatwheels.core.CopycatWheelAccess;
 import com.suting.copycatwheels.registry.CopycatWheelsBlockEntityTypes;
+import com.suting.copycatwheels.registry.CopycatWheelsBlocks;
+import com.simibubi.create.AllSoundEvents;
 import dev.ryanhcode.offroad.index.OffroadDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -51,6 +53,8 @@ public class CopycatWheelMountIIBlock extends HorizontalKineticBlock implements 
 
     public static final BooleanProperty TRACKS_HIDDEN = BooleanProperty.create("tracks_hidden");
     private static final VoxelShape TRACKS_HIDDEN_SELECTION_SHAPE = Block.box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
+
+    private static final ResourceLocation DIESEL_ENGINE_ID = ResourceLocation.fromNamespaceAndPath("createdieselgenerators", "diesel_engine");
 
     public CopycatWheelMountIIBlock(Properties properties) {
         super(properties);
@@ -110,50 +114,30 @@ public class CopycatWheelMountIIBlock extends HorizontalKineticBlock implements 
         return List.of(new ItemStack(state.getBlock()));
     }
 
-    /**
-     * ★ 蹲下 + 扳手右键：先处理隐藏，失败才拆除。
-     *
-     * 为什么不能调 useItemOn：
-     *   II 号 useItemOn 在蹲下点侧面会走 installOrRemoveWheel（装/卸轮胎），
-     *   蹲下点背面会走 handleCopycatLogic（设材质）——这些不是蹲下扳手该做的事。
-     *   所以在 onSneakWrenched 里按面明确分派：
-     *     - 顶面 → 切换 TRACKS_HIDDEN（轮架隐藏）
-     *     - 正面 → 切换 visualSuspensionHidden（构件隐藏）
-     *     - 其他面 → 拆除
-     *
-     * 重复点击已隐藏部件的面：toggle 回来，依然消费事件，不拆除。
-     */
     @Override
     public InteractionResult onSneakWrenched(final BlockState state, final UseOnContext context) {
         final Player player = context.getPlayer();
         final Level level = context.getLevel();
         final BlockPos pos = context.getClickedPos();
-        final Direction hitFace = context.getClickedFace();
-        final Direction facing = state.getValue(HORIZONTAL_FACING);
-
         if (level.isClientSide) return InteractionResult.SUCCESS;
 
-        if (hitFace == Direction.UP) {
-            level.setBlock(pos, state.cycle(TRACKS_HIDDEN), 2);
-            level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS,
-                    0.5F, state.getValue(TRACKS_HIDDEN) ? 0.8F : 1.2F);
-            return InteractionResult.SUCCESS;
-        }
+        if (level.getBlockEntity(pos) instanceof CopycatWheelMountIIBlockEntity be) {
+            final Direction hitFace = context.getClickedFace();
+            final Direction facing = state.getValue(HORIZONTAL_FACING);
 
-        if (hitFace == facing) {
-            if (level.getBlockEntity(pos) instanceof final CopycatWheelMountIIBlockEntity be) {
-                be.copycatWheels$toggleVisualSuspensionHidden();
-                level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.5F, 1.1F);
+            if (hitFace == facing || hitFace == Direction.UP) {
+                final BlockHitResult hit = new BlockHitResult(context.getClickLocation(), hitFace, pos, false);
+                final ItemInteractionResult crouch = super.useItemOn(context.getItemInHand(), state, level, pos, player, context.getHand(), hit);
+                if (crouch == ItemInteractionResult.SUCCESS || crouch == ItemInteractionResult.CONSUME) {
+                    return InteractionResult.SUCCESS;
+                }
             }
-            return InteractionResult.SUCCESS;
         }
 
         if (!player.isCreative()) {
             final ItemStack drop = new ItemStack(state.getBlock());
             if (!player.getInventory().add(drop)) player.drop(drop, false);
         }
-        final ServerLevel serverLevel = (ServerLevel) level;
-        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
         level.destroyBlock(pos, false);
         IWrenchable.playRemoveSound(level, pos);
         return InteractionResult.SUCCESS;
@@ -206,7 +190,7 @@ public class CopycatWheelMountIIBlock extends HorizontalKineticBlock implements 
             BlockState material = be.copycatWheels$getMaterial();
 
             if ((hitFace == facing.getClockWise() || hitFace == facing.getCounterClockWise()) && (material == null || material.isAir())) {
-                return rotateWithWrench(state, context);
+                return super.onWrenched(state, context);
             }
 
             if (material != null && !material.isAir()) {
@@ -221,27 +205,59 @@ public class CopycatWheelMountIIBlock extends HorizontalKineticBlock implements 
                 return InteractionResult.SUCCESS;
             }
         }
-        return rotateWithWrench(state, context);
-    }
-
-    private InteractionResult rotateWithWrench(final BlockState state, final UseOnContext context) {
-        final Level level = context.getLevel();
-        final BlockPos pos = context.getClickedPos();
-
-        final BlockState rotated = getRotatedBlockState(state, context.getClickedFace());
-        if (!rotated.canSurvive(level, pos)) {
-            return InteractionResult.PASS;
-        }
-
-        KineticBlockEntity.switchToBlockState(level, pos, updateAfterWrenched(rotated, context));
-        if (level.getBlockState(pos) != state) {
-            IWrenchable.playRotateSound(level, pos);
-        }
-        return InteractionResult.SUCCESS;
+        return super.onWrenched(state, context);
     }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (itemId.equals(DIESEL_ENGINE_ID)) {
+            if (!level.isClientSide) {
+                try {
+                    CompoundTag tag = null;
+                    if (level.getBlockEntity(pos) instanceof CopycatWheelMountIIBlockEntity oldBe) {
+                        tag = oldBe.saveWithoutMetadata(level.registryAccess());
+
+                        oldBe.clearContent(); 
+                        oldBe.copycatWheels$setMaterial(null);
+                        oldBe.setLeftCopycatBlock(null);
+                        oldBe.setRightCopycatBlock(null);
+                    }
+
+                    BlockState newState = CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II_ENGINE.get().defaultBlockState();
+                    if (newState.hasProperty(CopycatWheelMountIIBlock.HORIZONTAL_FACING)) {
+                        newState = newState.setValue(CopycatWheelMountIIBlock.HORIZONTAL_FACING, state.getValue(CopycatWheelMountIIBlock.HORIZONTAL_FACING));
+                    }
+                    if (newState.hasProperty(CopycatWheelMountIIBlock.TRACKS_HIDDEN)) {
+                        newState = newState.setValue(CopycatWheelMountIIBlock.TRACKS_HIDDEN, state.getValue(CopycatWheelMountIIBlock.TRACKS_HIDDEN));
+                    }
+                    level.setBlockAndUpdate(pos, newState);
+
+                    if (tag != null && level.getBlockEntity(pos) instanceof CopycatWheelMountIIBlockEntity newBe) {
+                        newBe.loadWithComponents(tag, level.registryAccess());
+                        newBe.setChanged();
+                        level.sendBlockUpdated(pos, newState, newState, 3);
+                    }
+
+                    if (!player.isCreative()) {
+                        stack.shrink(1);
+                    }
+                    
+                    //level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);这个音效真的好难绷
+                    //AllSoundEvents.CONTRAPTION_ASSEMBLE.playOnServer(level, pos, 0.7F, 1.0F);
+                    level.playSound(null, pos, SoundEvents.METAL_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        var advancement = serverPlayer.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("copycatwheels", "mount_up"));
+                        if (advancement != null) {
+                            serverPlayer.getAdvancements().award(advancement, "0");
+                        }
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
 
         if (player.isShiftKeyDown()) {
             Direction hitFace = hitResult.getDirection();

@@ -146,7 +146,6 @@ public class CopycatWheelMountIIRenderer extends KineticBlockEntityRenderer<Copy
                 ms.translate(localOx, oy, localOz);
             }
 
-            // ★ 修复：滚动先（固定轴，与普通轮胎分支一致），用户旋转后（外层，与 I 号一致）
             ms.mulPose(Axis.ZP.rotation((float)(-wheelAngle * spinSign)));
 
             if (sideRotation != null) {

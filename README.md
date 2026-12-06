@@ -6,8 +6,9 @@ An addon for **Create: Aeronautics** that adds copycat wheel mounts and copycat 
 
 ## Features
 
-- **Copycat Wheel Mount** — A lightweight wheel mount.
-- **Copycat Wheel Mount II** — A lightweight wheel mount for two tires.
+- **Copycat Wheel Mount** — A wheel mount.
+- **Copycat Wheel Mount II** — A wheel mount for two tires.
+- **Copycat Wheel Mount II Engine** - A A wheel mount for two tires with a diesel engine.
 - **Model Copycat Tire** — A tire that displays a copycat block model instead of its own model.
 - **Copycat Wheel Debugger** — An in-game tool for fine-tuning rotation, scale, offset, collision radius, and friction.
 
@@ -19,6 +20,8 @@ An addon for **Create: Aeronautics** that adds copycat wheel mounts and copycat 
 - Create: Aeronautics 1.3+
 - Create Offroad (bundled with Aeronautics)
 - Create Simulated (bundled with Aeronautics)
+- Create Copycat+
+- Create Diesel Generators
 
 ## Optional
 

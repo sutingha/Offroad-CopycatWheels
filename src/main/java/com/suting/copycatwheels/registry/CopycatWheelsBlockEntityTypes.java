@@ -2,6 +2,7 @@ package com.suting.copycatwheels.registry;
 
 import com.suting.copycatwheels.CopycatWheelsMod;
 import com.suting.copycatwheels.content.block.copycat_wheel_mount_ii.CopycatWheelMountIIBlockEntity;
+import com.suting.copycatwheels.content.block.copycat_wheel_mount_ii_engine.CopycatWheelMountIIEngineBlockEntity;
 import dev.ryanhcode.offroad.content.blocks.wheel_mount.WheelMountBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -26,6 +27,13 @@ public class CopycatWheelsBlockEntityTypes {
                     () -> BlockEntityType.Builder.of(
                             CopycatWheelMountIIBlockEntity::new,
                             CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II.get()
+                    ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatWheelMountIIEngineBlockEntity>> COPYCAT_WHEEL_MOUNT_II_ENGINE =
+            BE_TYPES.register("copycat_wheel_mount_ii_engine",
+                    () -> BlockEntityType.Builder.of(
+                            CopycatWheelMountIIEngineBlockEntity::new,
+                            CopycatWheelsBlocks.COPYCAT_WHEEL_MOUNT_II_ENGINE.get()
                     ).build(null));
 
     public static void register(final IEventBus modEventBus) {

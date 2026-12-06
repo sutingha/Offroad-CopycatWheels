@@ -25,6 +25,10 @@ public class CopycatWheelsClientRendererRegistration {
                 CopycatWheelsBlockEntityTypes.COPYCAT_WHEEL_MOUNT_II.get(),
                 CopycatWheelMountIIRenderer::new
         );
+                event.registerBlockEntityRenderer(
+                CopycatWheelsBlockEntityTypes.COPYCAT_WHEEL_MOUNT_II_ENGINE.get(),
+                CopycatWheelMountIIRenderer::new
+        );
     }
 
     @SuppressWarnings("unchecked")
@@ -47,4 +51,5 @@ public class CopycatWheelsClientRendererRegistration {
             return WheelMountRenderer::new;
         }
     }
+    
 }
